@@ -133,6 +133,19 @@ const Tip = {
   hide() { if (this.el) this.el.style.display = "none"; },
 };
 
+// ---- "Something wrong?" links: open the report form with the record already filled in ----
+// REPORT_FORM is the pre-filled address of the form, made with the word RECORD as the answer to its first question.
+// While it is empty, no links are shown.
+const REPORT_FORM = "";
+// kind: "Person", "Paper", "Grant", "Event" or "Blog debate"; id: the record number used in docs/data
+function reportLink(kind, name, id) {
+  if (!REPORT_FORM) return "";
+  const chars = [...String(name ?? "").replace(/"/g, "'")];   // a double quote could end the answer inside the form's address
+  const title = chars.length > 150 ? chars.slice(0, 150).join("") + "…" : chars.join("");
+  const url = REPORT_FORM.replace("RECORD", () => encodeURIComponent(`${kind}: ${title} [${id}]`));
+  return `<p class="small" style="margin:8px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Something wrong?</a></p>`;
+}
+
 function personName(p) { return p.n || "(no name)"; }
 function failed(el, err) { el.innerHTML = `<p class="loading">Could not load the data: ${esc(err.message)}</p>`; }
 

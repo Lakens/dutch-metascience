@@ -71,6 +71,7 @@
     <a href="funding.html">Funding</a>
     <a href="inferences.html">Working Together</a>
     <a href="socials.html">Socials</a>
+    <a href="events.html">Events</a>
     <a href="about.html">About</a>
   </nav>
   <button id="theme-toggle" type="button">Dark mode</button>
@@ -289,7 +290,8 @@ Promise.all([load("history"), Me.ready])
         <ul class="posts">${b.posts.map((q) => `<li>${esc(q.a)}, <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>
           <span class="muted">(${fmtDate(q.d)})</span>${q.arch && q.arch !== q.u ? ` · <a class="small" href="${esc(q.arch)}" target="_blank" rel="noopener">archived copy</a>` : ""}</li>`).join("")}</ul>
         <span class="small muted">Bloggers in this debate: ${b.bloggers.map(esc).join(", ")}. All posts can be read in the
-        <a href="https://shiny.ieis.tue.nl/open_science_blogs/" target="_blank" rel="noopener">Open Science Blogs Archive</a>.</span>`;
+        <a href="https://shiny.ieis.tue.nl/open_science_blogs/" target="_blank" rel="noopener">Open Science Blogs Archive</a>.</span>
+        ${reportLink("Blog debate", b.title, b.year)}`;
     } else if (d.kind === "ev") {
       const e = d.e;
       const lang = e.url.includes("nl.wikipedia") ? "Dutch Wikipedia" : "Wikipedia";
@@ -297,7 +299,8 @@ Promise.all([load("history"), Me.ready])
         <div class="meta">${e.year}${e.end ? "–" + e.end : ""} · Event · themes: ${e.themes.map((t) => esc(themeName[t])).join("; ")}</div>
         <div>${esc(e.text)}</div>
         <blockquote>“${esc(e.quote)}”</blockquote>
-        <a href="${esc(e.url)}" target="_blank" rel="noopener">Read the ${lang} article</a>`;
+        <a href="${esc(e.url)}" target="_blank" rel="noopener">Read the ${lang} article</a>
+        ${reportLink("Event", e.title, e.year)}`;
     } else {
       const w = d.w;
       const auth = (w.a || []).join(", ") + (w.na > 3 ? ` and ${w.na - 3} more` : "");
@@ -314,7 +317,8 @@ Promise.all([load("history"), Me.ready])
         ${dutchAuth ? `Authors on this site: ${dutchAuth}.` : w.nl ? "A Dutch author is on this paper (it is on this site)." : ""}
         ${isMine ? `<b>${esc(me.n)} is an author of this paper.</b>` : myCites.has(d.id) ? `<b>${esc(me.n)} cites this paper.</b>` : ""}</div>
         <ul style="margin:6px 0">${rows}</ul>
-        <a href="${w.doi ? "https://doi.org/" + esc(w.doi) : "https://openalex.org/" + d.id}" target="_blank" rel="noopener">Open the paper</a>`;
+        <a href="${w.doi ? "https://doi.org/" + esc(w.doi) : "https://openalex.org/" + d.id}" target="_blank" rel="noopener">Open the paper</a>
+        ${reportLink("Paper", w.t, d.id)}`;
     }
   }
 

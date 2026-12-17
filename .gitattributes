@@ -1,0 +1,2 @@
+# the calendar format requires Windows line endings; keep them as they are
+*.ics -text

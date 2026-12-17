@@ -66,6 +66,7 @@
     <a href="funding.html">Funding</a>
     <a href="inferences.html">Working Together</a>
     <a href="socials.html">Socials</a>
+    <a href="events.html">Events</a>
     <a href="about.html">About</a>
   </nav>
   <button id="theme-toggle" type="button">Dark mode</button>
@@ -367,7 +368,8 @@ Promise.all([load("papers"), load("people"), load("clusters"), load("institution
         ${proj || stm || sh ? `<div>${proj ? `<h4>Similar ongoing NWO projects</h4><ul>${proj}</ul>` : ""}
           ${stm ? `<h4>Cited on the Working Together page</h4><ul>${stm}</ul>` : ""}
           ${sh ? `<h4>Shared on social media</h4><p class="small" style="margin:0">${fmt(sh[0])} post${sh[0] === 1 ? "" : "s"} by ${fmt(sh[1])} ${sh[1] === 1 ? "person" : "people"} on this site.</p>` : ""}</div>` : ""}
-      </div>`;
+      </div>
+      ${reportLink("Paper", p.t, p.id)}`;
   }
   function openPaper(id) {
     const p = byW[id]; if (!p) return;

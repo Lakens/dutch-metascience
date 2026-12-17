@@ -40,6 +40,7 @@
     <a href="funding.html">Funding</a>
     <a href="inferences.html">Working Together</a>
     <a href="socials.html">Socials</a>
+    <a href="events.html">Events</a>
     <a href="about.html">About</a>
   </nav>
   <button id="theme-toggle" type="button">Dark mode</button>
@@ -142,7 +143,8 @@ Promise.all([load("people"), load("papers"), load("edges"), load("institutions")
         <span style="width:220px;flex:none">${esc(CAT_LABEL[c] || c)}</span>
         <span style="height:12px;border-radius:0 4px 4px 0;background:${catColor(c)};width:${Math.max(4, 260 * n / cats[0][1])}px"></span>
         <span class="muted">${n}</span></div>`).join("")}</div>
-      <p class="small"><b>Keywords:</b> ${esc(p.kw.join(", ")) || "–"}</p>`;
+      <p class="small"><b>Keywords:</b> ${esc(p.kw.join(", ")) || "–"}</p>
+      ${reportLink("Person", p.n, p.id)}`;
     drawTimeline(ps); drawEgo(p); drawTable(ps);
   }
 

@@ -26,6 +26,7 @@ scholarship, and will contain errors.
   become joint projects, and similar ongoing NWO projects.
 - **Socials**: what people on the site who work in the Netherlands now post about metascience on Bluesky and
   Mastodon, and who interacts with whom.
+- **Events**: upcoming metascience events, with a calendar people can subscribe to.
 
 The personal view ("Find yourself") is kept in the browser and in the page address (`?me=`); nothing is sent
 anywhere, because the site has no server.
@@ -206,6 +207,8 @@ Main steps, in order:
    `fetch_work_dates.py`, `check_events.py`, `blog_candidates.py`, `blog_expand.py`, `check_blog_events.py`),
    `build_socials.py` (after `find_social_accounts.py`, `search_social_accounts.py`, `confirm_social_accounts.py`,
    `download_social_posts.py`, `search_social_posts.py`, `select_feed_accounts.py`), and `build_paper_extras.py`.
+5. Events: `build_events.py` turns the hand-made list `events.json` into the Events page and the calendar file
+   (`docs/events.ics`).
 
 Each script explains its own input and rules at the top.
 

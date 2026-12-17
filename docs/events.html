@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metascience Events</title>
+<meta name="description" content="Upcoming metascience events in the Netherlands, online and abroad, with a calendar you can subscribe to.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<script src="assets/common.js"></script>
+<style>
+  .event { display: grid; grid-template-columns: 190px 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .event:first-child { border-top: 0; padding-top: 4px; }
+  .event .when { font-weight: 600; }
+  .event p { margin: 4px 0 0; }
+  .subscribe { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .subscribe a, .subscribe button { font: inherit; font-size: 0.92rem; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-1); color: var(--text-primary); text-decoration: none; cursor: pointer; }
+  .subscribe a:hover, .subscribe button:hover { background: var(--surface-2); }
+  #past details { border-top: 1px solid var(--border); padding: 8px 0; }
+  #past summary { cursor: pointer; font-weight: 600; }
+  #address { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .event { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html" aria-label="Dutch Metascience, overview"><img class="logo-l" src="assets/logo-light.svg" alt="Dutch Metascience" width="124" height="40"><img class="logo-d" src="assets/logo-dark.svg" alt="" width="124" height="40"></a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="people.html">People</a>
+    <a href="papers.html">Papers</a>
+    <a href="history.html">History</a>
+    <a href="funding.html">Funding</a>
+    <a href="inferences.html">Working Together</a>
+    <a href="socials.html">Socials</a>
+    <a href="events.html" aria-current="page">Events</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button id="theme-toggle" type="button">Dark mode</button>
+</header>
+<main>
+  <h1>Events</h1>
+  <p class="lede">Metascience events in the Netherlands and online, and large international conferences.</p>
+
+  <section class="card">
+    <h2>Subscribe to the calendar</h2>
+    <p class="sub">After you subscribe, new events and changed dates appear in your own calendar without any further action.
+    It can take a day or longer before your calendar program shows a change.</p>
+    <div class="subscribe">
+      <a id="sub-outlook" target="_blank" rel="noopener">Outlook (work or school)</a>
+      <a id="sub-live" target="_blank" rel="noopener">Outlook.com</a>
+      <a id="sub-google" target="_blank" rel="noopener">Google Calendar</a>
+      <a id="sub-apple">Apple Calendar</a>
+      <button type="button" id="copy">Copy the address</button>
+    </div>
+    <p class="small muted" style="margin:0">For other calendar programs, use this address: <span id="address"></span></p>
+  </section>
+
+  <section class="card">
+    <h2>Upcoming events</h2>
+    <div class="controls" style="margin-top:8px"><label>Where <select id="where">
+      <option value="">everywhere</option><option value="nl">the Netherlands</option><option value="online">online</option><option value="abroad">abroad</option></select></label></div>
+    <div id="upcoming"><p class="loading">Loading…</p></div>
+    <p class="small" id="suggest" style="margin:12px 0 0" hidden><a target="_blank" rel="noopener">Suggest an event</a></p>
+  </section>
+
+  <section class="card" id="pastbox" hidden>
+    <h2>Past events</h2>
+    <p class="sub">Earlier symposia, conferences and workshops, mostly in the Netherlands. The list is not complete. Click a year to open it.</p>
+    <div id="past"></div>
+  </section>
+</main>
+<footer>Dates come from the pages of the organisers or of participating institutions. Please check the organiser's page before you book anything. See <a href="about.html">About</a> for more on this site.</footer>
+<script>
+// The address of the form for suggesting an event. While it is empty, the link is not shown.
+const EVENT_FORM = "";
+if (EVENT_FORM) { const s = document.getElementById("suggest"); s.hidden = false; s.querySelector("a").href = EVENT_FORM; }
+
+// ---- subscribe ----
+// always the address of the public website, so the links are also right on a local copy
+const CAL = "https://lakens.github.io/dutch-metascience/events.ics";
+const webcal = CAL.replace("https:", "webcal:");
+const outlook = (host) => `https://${host}/owa?path=/calendar/action/compose&rru=addsubscription&url=${encodeURIComponent(webcal)}&name=${encodeURIComponent("Metascience events")}`;
+document.getElementById("sub-outlook").href = outlook("outlook.office.com");
+document.getElementById("sub-live").href = outlook("outlook.live.com");
+document.getElementById("sub-google").href = `https://www.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`;
+document.getElementById("sub-apple").href = webcal;
+document.getElementById("address").textContent = CAL;
+document.getElementById("copy").addEventListener("click", async (ev) => {
+  const b = ev.target;
+  try { await navigator.clipboard.writeText(CAL); b.textContent = "Copied"; }
+  catch (e) { b.textContent = "Could not copy; select the address below"; }
+  setTimeout(() => { b.textContent = "Copy the address"; }, 2500);
+});
+
+// ---- the list ----
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const day = (iso, year = true) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]}${year ? " " + y : ""}`; };
+function when(e) {
+  if (e.start === e.end) return day(e.start);
+  if (e.start.slice(0, 7) === e.end.slice(0, 7)) return `${+e.start.slice(8)}–${day(e.end)}`;
+  return `${day(e.start, e.start.slice(0, 4) !== e.end.slice(0, 4))} – ${day(e.end)}`;
+}
+// today's date in the Netherlands, as YYYY-MM-DD
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
+function eventHtml(e) {
+  const open = (e.deadlines || []).filter((d) => d.date >= today);
+  return `<div class="event"><div><div class="when">${when(e)}</div>
+      ${e.start_time ? `<div class="small muted">${esc(e.start_time)}–${esc(e.end_time)} (Dutch time)</div>` : ""}</div>
+    <div><h3 style="margin:0"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3>
+      <p class="small muted">${esc(e.place)}${e.organiser ? " · " + esc(e.organiser) : ""}</p>
+      ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
+      ${open.length ? `<p class="small"><b>Deadlines:</b> ${open.map((d) => `${esc(d.what)}, ${day(d.date)}`).join("; ")}</p>` : ""}
+      ${reportLink("Calendar event", e.title, e.id)}</div></div>`;
+}
+load("events").then((events) => {
+  const draw = () => {
+    const w = document.getElementById("where").value;
+    const list = events.filter((e) => e.end >= today && (!w || e.where === w));
+    document.getElementById("upcoming").innerHTML = list.map(eventHtml).join("") || '<p class="muted">No upcoming events in this list.</p>';
+  };
+  document.getElementById("where").addEventListener("change", draw);
+  draw();
+  const past = events.filter((e) => e.end < today).reverse();   // newest first
+  const years = [...new Set(past.map((e) => e.start.slice(0, 4)))];
+  document.getElementById("pastbox").hidden = !past.length;
+  document.getElementById("past").innerHTML = years.map((y, i) => {
+    const list = past.filter((e) => e.start.slice(0, 4) === y);
+    return `<details${i === 0 ? " open" : ""}><summary>${y} <span class="muted small">(${list.length} event${list.length === 1 ? "" : "s"})</span></summary>
+      <div style="margin-top:8px">${list.map(eventHtml).join("")}</div></details>`;
+  }).join("");
+}).catch((e) => failed(document.getElementById("upcoming"), e));
+</script>
+</body>
+</html>

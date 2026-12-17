@@ -39,6 +39,7 @@
     <a href="funding.html" aria-current="page">Funding</a>
     <a href="inferences.html">Working Together</a>
     <a href="socials.html">Socials</a>
+    <a href="events.html">Events</a>
     <a href="about.html">About</a>
   </nav>
   <button id="theme-toggle" type="button">Dark mode</button>
@@ -288,7 +289,8 @@ Promise.all([load("funding"), load("people"), Me.ready]).then(([F, people, me]) 
     document.getElementById("detail").innerHTML = `<div class="goal"><h3>${esc(p.t)}</h3>
       <p class="small muted">${esc(p.s)}${p.g ? ` (${esc(p.g)})` : ""} · NWO project ${esc(p.id)} · ${p.b} – ${p.e || "end not given"}${p.a ? " · " + money(p.a) + (p.ae ? " (standard amount, estimate)" : "") : ""}</p>
       ${p.sum ? `<p>${esc(p.sum)}${p.sum.length >= 400 ? " …" : ""}</p>` : ""}
-      <p class="small">${Object.values(roles).map(({ m, r }) => `${m.id ? personLink(m.id) : esc(m.n)} (${esc([...new Set(r)].join(", ").toLowerCase())}${m.o ? ", " + esc(m.o) : ""})`).join(" · ")}</p></div>`;
+      <p class="small">${Object.values(roles).map(({ m, r }) => `${m.id ? personLink(m.id) : esc(m.n)} (${esc([...new Set(r)].join(", ").toLowerCase())}${m.o ? ", " + esc(m.o) : ""})`).join(" · ")}</p>
+      ${reportLink("Grant", p.t, p.id)}</div>`;
   }
   seg("tlscope", (v) => { tlscope = v; tlPerson = null; drawTimeline(); });
   document.getElementById("tlq").addEventListener("input", () => { tlPerson = null; drawTimeline(true); });

@@ -1,0 +1,202 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dutch Metascience//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Metascience events
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:fair-in-action-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270119T090000Z
+DTEND:20270119T163000Z
+SUMMARY:FAIR in Action: Building a Sustainable FAIR Future in Life Science 
+ and Health
+LOCATION:Domstad\, Utrecht
+DESCRIPTION:Organiser: Thematic Digital Competence Centres (TDCC)\nhttps://
+ tdcc.nl/evenementen/fair-in-action-building-a-sustainable-fair-future-in-l
+ ife-science-and-health/
+URL:https://tdcc.nl/evenementen/fair-in-action-building-a-sustainable-fair-
+ future-in-life-science-and-health/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:coara-peer-review-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270120T120000Z
+DTEND:20270120T160000Z
+SUMMARY:Innovations and Inspirations for the Future of Peer Review
+LOCATION:NWO\, The Hague
+DESCRIPTION:The times are approximate.\nOrganiser: CoARA National Chapter\n
+ https://forms.cloud.microsoft/pages/responsepage.aspx?id=3TvmgU5Tr0qFWkwBf
+ uxxJgYYLQwwMhBOvW6QnocECutUNkI2VzFENVFMM1RQRzJQVlg1Q0lSWjhPNC4u
+URL:https://forms.cloud.microsoft/pages/responsepage.aspx?id=3TvmgU5Tr0qFWk
+ wBfuxxJgYYLQwwMhBOvW6QnocECutUNkI2VzFENVFMM1RQRzJQVlg1Q0lSWjhPNC4u
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nlrn-symposium-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270125T083000Z
+DTEND:20270125T160000Z
+SUMMARY:Annual Symposium of the Dutch Reproducibility Network
+LOCATION:Congrescentrum Domstad\, Utrecht
+DESCRIPTION:Free. The programme starts at 10:00.\nOrganiser: Dutch Reproduc
+ ibility Network\nhttps://reproducibilitynetwork.nl/event/nlrn-symposium/
+URL:https://reproducibilitynetwork.nl/event/nlrn-symposium/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pse9-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270130
+SUMMARY:Perspectives on Scientific Error (PSE9)
+LOCATION:University of Copenhagen\, Denmark
+DESCRIPTION:Workshop on the statistical\, philosophical and metascientific 
+ issues of scientific error\; the third day is a hackathon day.\nhttps://er
+ rorsin.science/
+URL:https://errorsin.science/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nrin-consortium-authorship-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270218T150000Z
+DTEND:20270218T160000Z
+SUMMARY:Consortium Authorship: a philosophical assessment of emerging autho
+ rship practices in team science
+LOCATION:Online
+DESCRIPTION:Organiser: Netherlands Research Integrity Network\nhttps://nrin
+ .nl/nrin-happy-hour-2027/
+URL:https://nrin.nl/nrin-happy-hour-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pmgs-philosophy-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270226T083000Z
+DTEND:20270226T153000Z
+SUMMARY:Workshop: Philosophy of Science
+LOCATION:Eindhoven University of Technology
+DESCRIPTION:Organiser: Paul Meehl Graduate School\nhttps://paulmeehlschool.
+ github.io/workshops/philosophy-science/
+URL:https://paulmeehlschool.github.io/workshops/philosophy-science/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:radboud-integrity-round-2027-03@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270304T150000Z
+DTEND:20270304T163000Z
+SUMMARY:Research Integrity Round
+LOCATION:Radboudumc\, Nijmegen
+DESCRIPTION:The organiser's page does not say whether people from outside R
+ adboudumc can attend.\nOrganiser: Radboudumc\nhttps://www.radboudumc.nl/en
+ /research/events/research-integrity-rounds
+URL:https://www.radboudumc.nl/en/research/events/research-integrity-rounds
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nrin-rewarding-open-science-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270311T150000Z
+DTEND:20270311T160000Z
+SUMMARY:Recognising and Rewarding Open Science in 23 Dutch universities
+LOCATION:Online
+DESCRIPTION:Organiser: Netherlands Research Integrity Network\nhttps://nrin
+ .nl/nrin-happy-hour-2027/
+URL:https://nrin.nl/nrin-happy-hour-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pmgs-open-software-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270322T083000Z
+DTEND:20270322T153000Z
+SUMMARY:Workshop: Open Software
+LOCATION:Eindhoven University of Technology
+DESCRIPTION:Organiser: Paul Meehl Graduate School\nhttps://paulmeehlschool.
+ github.io/workshops/open-software/
+URL:https://paulmeehlschool.github.io/workshops/open-software/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:research-software-day-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270420T070000Z
+DTEND:20270420T160000Z
+SUMMARY:National Research Software Day 2027
+LOCATION:De Zalen van Zeven\, Utrecht
+DESCRIPTION:Organiser: NL-RSE\, Utrecht University and Netherlands eScience
+  Center\nhttps://www.esciencecenter.nl/event/national-research-software-da
+ y-2/
+URL:https://www.esciencecenter.nl/event/national-research-software-day-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pmgs-constructs-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270421T073000Z
+DTEND:20270421T143000Z
+SUMMARY:Workshop: Psychological Constructs and Measurements
+LOCATION:Eindhoven University of Technology
+DESCRIPTION:Organiser: Paul Meehl Graduate School\nhttps://paulmeehlschool.
+ github.io/workshops/construct-measurement/
+URL:https://paulmeehlschool.github.io/workshops/construct-measurement/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tdcc-interoperability-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270422T070000Z
+DTEND:20270422T160000Z
+SUMMARY:Connecting Knowledge: Enhancing Research through Interoperability
+LOCATION:Domstad\, Utrecht
+DESCRIPTION:Organiser: Thematic Digital Competence Centres (TDCC)\nhttps://
+ tdcc.nl/evenementen/connecting-knowledge-enhancing-research-through-intero
+ perability/
+URL:https://tdcc.nl/evenementen/connecting-knowledge-enhancing-research-thr
+ ough-interoperability/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pmgs-sample-size-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART:20270528T073000Z
+DTEND:20270528T143000Z
+SUMMARY:Workshop: Sample Size Justification
+LOCATION:Eindhoven University of Technology
+DESCRIPTION:Organiser: Paul Meehl Graduate School\nhttps://paulmeehlschool.
+ github.io/workshops/sample-size/
+URL:https://paulmeehlschool.github.io/workshops/sample-size/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metascience-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270617
+SUMMARY:Metascience 2027
+LOCATION:Centre Mont-Royal\, Montreal\, Canada
+DESCRIPTION:The call for abstracts is closed.\nOrganiser: Tanenbaum Open Sc
+ ience Institute and Center for Open Science\nhttps://metascience.info/
+URL:https://metascience.info/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sips-aimos-2027@dutch-metascience
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271204
+SUMMARY:SIPS 2027 and AIMOS 2027
+LOCATION:Melbourne\, Australia
+DESCRIPTION:SIPS on 29 and 30 November\, a joint day on 1 December\, AIMOS 
+ on 2 and 3 December.\nOrganiser: Society for the Improvement of Psychologi
+ cal Science\; Association for Interdisciplinary Meta-Research and Open Sci
+ ence\nhttps://bsky.app/profile/improvingpsych.org/post/3myaiopjovk2r
+URL:https://bsky.app/profile/improvingpsych.org/post/3myaiopjovk2r
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
