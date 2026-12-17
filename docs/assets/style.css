@@ -90,10 +90,11 @@ header.site nav a {
 header.site nav a:hover { background: var(--surface-2); color: var(--text-primary); }
 header.site nav a[aria-current="page"] { background: var(--surface-2); color: var(--text-primary); font-weight: 600;
   box-shadow: inset 0 -2px var(--accent-line); }
-#theme-toggle {
+#theme-toggle, #feedback {
   border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
   border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 0.9rem;
 }
+#feedback { text-decoration: none; }
 main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 h1 { font-size: 1.9rem; margin: 8px 0 4px; letter-spacing: -0.01em; }
 h2 { font-size: 1.3rem; margin: 0 0 4px; }

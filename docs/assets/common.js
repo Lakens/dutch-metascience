@@ -146,6 +146,19 @@ function reportLink(kind, name, id) {
   return `<p class="small" style="margin:8px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Something wrong?</a></p>`;
 }
 
+// ---- "Feedback" button in the toolbar of every page: the same form, with the page filled in as the answer ----
+document.addEventListener("DOMContentLoaded", () => {
+  const theme = document.getElementById("theme-toggle");
+  if (!REPORT_FORM || !theme) return;
+  const current = document.querySelector("header.site nav a[aria-current='page']");
+  const name = current ? current.textContent.trim() : document.title;
+  const file = location.pathname.split("/").pop() || "index.html";
+  const a = document.createElement("a");
+  a.id = "feedback"; a.textContent = "Feedback"; a.target = "_blank"; a.rel = "noopener";
+  a.href = REPORT_FORM.replace("RECORD", () => encodeURIComponent(`Page: ${name} [${file}]`));
+  theme.before(a);
+});
+
 function personName(p) { return p.n || "(no name)"; }
 function failed(el, err) { el.innerHTML = `<p class="loading">Could not load the data: ${esc(err.message)}</p>`; }
 
