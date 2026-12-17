@@ -136,7 +136,7 @@ const Tip = {
 // ---- "Something wrong?" links: open the report form with the record already filled in ----
 // REPORT_FORM is the pre-filled address of the form, made with the word RECORD as the answer to its first question.
 // While it is empty, no links are shown.
-const REPORT_FORM = "";
+const REPORT_FORM = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=R_J9zM5gD0qddXBM9g78ZAdHmKfQf2VApQyJz6CEa5VUOFBWVEw4MTdXVzBFRkZIOVIwMUhYS0tEWS4u&r34826c5098084b60a10f0a7c4ef02436=RECORD";
 // kind: "Person", "Paper", "Grant", "Event" or "Blog debate"; id: the record number used in docs/data
 function reportLink(kind, name, id) {
   if (!REPORT_FORM) return "";
