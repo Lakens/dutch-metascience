@@ -19,6 +19,8 @@
   .subscribe a:hover, .subscribe button:hover { background: var(--surface-2); }
   #past details { border-top: 1px solid var(--border); padding: 8px 0; }
   #past summary { cursor: pointer; font-weight: 600; }
+  #outlook-steps { margin-bottom: 12px; }
+  #outlook-steps p, #outlook-steps ol { margin: 4px 0; }
   #address { overflow-wrap: anywhere; }
   @media (max-width: 600px) { .event { grid-template-columns: 1fr; } }
 </style>
@@ -48,11 +50,18 @@
     <p class="sub">After you subscribe, new events and changed dates appear in your own calendar without any further action.
     It can take a day or longer before your calendar program shows a change.</p>
     <div class="subscribe">
-      <a id="sub-outlook" target="_blank" rel="noopener">Outlook (work or school)</a>
-      <a id="sub-live" target="_blank" rel="noopener">Outlook.com</a>
+      <button type="button" id="sub-outlook" aria-expanded="false" aria-controls="outlook-steps">Outlook</button>
       <a id="sub-google" target="_blank" rel="noopener">Google Calendar</a>
       <a id="sub-apple">Apple Calendar</a>
       <button type="button" id="copy">Copy the address</button>
+    </div>
+    <div id="outlook-steps" hidden>
+      <p id="outlook-copied" role="status"></p>
+      <ol>
+        <li>Open your calendar in Outlook: <a href="https://outlook.office.com/calendar/" target="_blank" rel="noopener">work or school account</a> or <a href="https://outlook.live.com/calendar/" target="_blank" rel="noopener">personal account</a>.</li>
+        <li>Choose “Add calendar”, and then “Subscribe from web”.</li>
+        <li>Paste the address and choose “Import”.</li>
+      </ol>
     </div>
     <p class="small muted" style="margin:0">For other calendar programs, use this address: <span id="address"></span></p>
   </section>
@@ -81,10 +90,16 @@ if (EVENT_FORM) { const s = document.getElementById("suggest"); s.hidden = false
 // always the address of the public website, so the links are also right on a local copy
 const CAL = "https://lakens.github.io/dutch-metascience/events.ics";
 const webcal = CAL.replace("https:", "webcal:");
-const outlook = (host) => `https://${host}/owa?path=/calendar/action/compose&rru=addsubscription&url=${encodeURIComponent(webcal)}&name=${encodeURIComponent("Metascience events")}`;
-document.getElementById("sub-outlook").href = outlook("outlook.office.com");
-document.getElementById("sub-live").href = outlook("outlook.live.com");
-document.getElementById("sub-google").href = `https://www.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`;
+// Outlook: no web address that adds a calendar worked when tested, so the button copies the address and shows the steps
+document.getElementById("sub-outlook").addEventListener("click", async (ev) => {
+  const steps = document.getElementById("outlook-steps"), copied = document.getElementById("outlook-copied");
+  const open = steps.hidden;
+  steps.hidden = !open; ev.currentTarget.setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  try { await navigator.clipboard.writeText(CAL); copied.textContent = "The calendar's address has been copied. To add it to Outlook:"; }
+  catch (e) { copied.textContent = "Select and copy the address below. To add it to Outlook:"; }
+});
+document.getElementById("sub-google").href = "https://calendar.google.com/calendar/r?cid=" + webcal;
 document.getElementById("sub-apple").href = webcal;
 document.getElementById("address").textContent = CAL;
 document.getElementById("copy").addEventListener("click", async (ev) => {
