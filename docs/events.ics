@@ -61,6 +61,23 @@ URL:https://errorsin.science/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:reproducibility-booster-2027-02@dutch-metascience
+DTSTAMP:20261218T000000Z
+DTSTART:20270202T080000Z
+DTEND:20270202T090000Z
+SUMMARY:Reproducibility Booster webinar: Good “enough” practices for co
+ mputational reproducibility
+LOCATION:Online
+DESCRIPTION:Free\, with registration. Speaker: Ana Martinovici. First sessi
+ on of the Reproducibility Booster Series\, a webinar every two months.\nOr
+ ganiser: Netherlands Reproducibility Network\; Open Science Communities NL
+ \nhttps://www.eventbrite.nl/e/reproducibility-booster-webinar-good-enough-
+ practices-tickets-2007119142385
+URL:https://www.eventbrite.nl/e/reproducibility-booster-webinar-good-enough
+ -practices-tickets-2007119142385
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nrin-consortium-authorship-2027@dutch-metascience
 DTSTAMP:20261217T000000Z
 DTSTART:20270218T150000Z
@@ -123,6 +140,20 @@ URL:https://paulmeehlschool.github.io/workshops/open-software/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:reproducibility-booster-2027-04@dutch-metascience
+DTSTAMP:20261218T000000Z
+DTSTART:20270406T070000Z
+DTEND:20270406T080000Z
+SUMMARY:Reproducibility Booster webinar: How to use AI to increase research
+  monitoring\, documentation\, and consistency checks
+LOCATION:Online
+DESCRIPTION:Speaker: Minsi Li. Part of the Reproducibility Booster Series\,
+  a webinar every two months.\nOrganiser: Netherlands Reproducibility Netwo
+ rk\; Open Science Communities NL\nhttps://reproducibilitynetwork.nl/
+URL:https://reproducibilitynetwork.nl/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:research-software-day-2027@dutch-metascience
 DTSTAMP:20261217T000000Z
 DTSTART:20270420T070000Z
@@ -171,6 +202,20 @@ LOCATION:Eindhoven University of Technology
 DESCRIPTION:Organiser: Paul Meehl Graduate School\nhttps://paulmeehlschool.
  github.io/workshops/sample-size/
 URL:https://paulmeehlschool.github.io/workshops/sample-size/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:reproducibility-booster-2027-06@dutch-metascience
+DTSTAMP:20261218T000000Z
+DTSTART:20270601T070000Z
+DTEND:20270601T080000Z
+SUMMARY:Reproducibility Booster webinar: How is quality of research linked 
+ to reproducibility?
+LOCATION:Online
+DESCRIPTION:Speaker: Diana Putavet. Part of the Reproducibility Booster Ser
+ ies\, a webinar every two months.\nOrganiser: Netherlands Reproducibility 
+ Network\; Open Science Communities NL\nhttps://reproducibilitynetwork.nl/
+URL:https://reproducibilitynetwork.nl/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
